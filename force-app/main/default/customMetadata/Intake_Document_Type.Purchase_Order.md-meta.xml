@@ -24,54 +24,49 @@
 </values> 
 <values> 
 <field>Json_Schema__c</field> 
-<value xsi:type="xsd:string">{ 
-"type": "object", 
-"properties": { 
-"poNumber": { "type": ["string", "null"], "description": "Purchase order 
-number as printed" }, 
-"orderDate": { "type": ["string", "null"], "description": "Issue date in 
-YYYY-MM-DD format" }, 
-"currencyCode": { "type": ["string", "null"], "description": "ISO 4217 
-code such as BRL, USD or EUR" }, 
-"buyer": { 
-"type": "object", 
-"properties": { 
-"name": { "type": ["string", "null"] }, 
-"taxId": { "type": ["string", "null"] } 
-}, 
-"required": ["name", "taxId"], 
-"additionalProperties": false 
-}, 
-"lines": { 
-"type": "array", 
-"items": { 
-"type": "object", 
-"properties": { 
-"sku": { "type": ["string", "null"] }, 
-"description": { "type": "string" }, 
-"quantity": { "type": "number" }, 
-"unitPrice": { "type": ["number", "null"] }, 
-"confidence": { "type": "number" } 
-}, 
-"required": ["sku", "description", "quantity", "unitPrice", 
-"confidence"], 
-"additionalProperties": false 
-} 
-}, 
-"confidence": { 
-"type": "object", 
-"properties": { 
-"poNumber": { "type": "number" }, 
-"orderDate": { "type": "number" }, 
-"buyer": { "type": "number" } 
-}, 
-"required": ["poNumber", "orderDate", "buyer"], 
-"additionalProperties": false 
-} 
-}, 
-"required": ["poNumber", "orderDate", "currencyCode", "buyer", "lines", 
-"confidence"], 
-"additionalProperties": false 
+<value xsi:type="xsd:string">{
+"type": "object",
+"properties": {
+"poNumber": { "type": ["string", "null"], "description": "Purchase order number as printed" },
+"orderDate": { "type": ["string", "null"], "description": "Issue date in YYYY-MM-DD format" },
+"currencyCode": { "type": ["string", "null"], "description": "ISO 4217 code such as BRL, USD or EUR" },
+"buyer": {
+"type": "object",
+"properties": {
+"name": { "type": ["string", "null"] },
+"taxId": { "type": ["string", "null"] }
+},
+"required": ["name", "taxId"],
+"additionalProperties": false
+},
+"lines": {
+"type": "array",
+"items": {
+"type": "object",
+"properties": {
+"sku": { "type": ["string", "null"] },
+"description": { "type": "string" },
+"quantity": { "type": "number" },
+"unitPrice": { "type": ["number", "null"] },
+"confidence": { "type": "number" }
+},
+"required": ["sku", "description", "quantity", "unitPrice", "confidence"],
+"additionalProperties": false
+}
+},
+"confidence": {
+"type": "object",
+"properties": {
+"poNumber": { "type": "number" },
+"orderDate": { "type": "number" },
+"buyer": { "type": "number" }
+},
+"required": ["poNumber", "orderDate", "buyer"],
+"additionalProperties": false
+}
+},
+"required": ["poNumber", "orderDate", "currencyCode", "buyer", "lines", "confidence"],
+"additionalProperties": false
 }</value> 
 </values> 
 <values> 
