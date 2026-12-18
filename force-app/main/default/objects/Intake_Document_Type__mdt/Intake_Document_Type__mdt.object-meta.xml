@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<description>One record per kind of document Claude can read: prompt, 
+JSON schema, model and handler class.</description> 
+<label>Intake Document Type</label> 
+<pluralLabel>Intake Document Types</pluralLabel> 
+<visibility>Public</visibility> 
+</CustomObject>

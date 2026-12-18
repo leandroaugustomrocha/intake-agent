@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<fullName>Output_Usd_Per_Mtok__c</fullName> 
+<description>Price in US dollars per million output tokens.</description> 
+<externalId>false</externalId> 
+<fieldManageability>DeveloperControlled</fieldManageability> 
+<inlineHelpText>Copy it from the Claude pricing page.</inlineHelpText> 
+<label>Output USD per MTok</label> 
+<precision>8</precision> 
+<required>false</required> 
+<scale>4</scale> 
+<type>Number</type> 
+<unique>false</unique> 
+</CustomField>

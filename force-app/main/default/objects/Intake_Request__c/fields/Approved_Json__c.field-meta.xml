@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<fullName>Approved_Json__c</fullName> 
+<description>Data exactly as the reviewer approved it. Ground truth for 
+future evals.</description> 
+<inlineHelpText>Filled when the request is approved.</inlineHelpText> 
+<label>Approved JSON</label> 
+<length>131072</length> 
+<trackHistory>false</trackHistory> 
+<type>LongTextArea</type> 
+<visibleLines>5</visibleLines> 
+</CustomField>
