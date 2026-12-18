@@ -1,0 +1,13 @@
+{
+    "orgName": "Intake Agent",
+    "edition": "Developer",
+    "features": ["EnableSetPasswordInApi"],
+    "settings": {
+        "lightningExperienceSettings": {
+            "enableS1DesktopEnabled": true
+        },
+        "orderSettings": {
+            "enableOrders": true
+        }
+    }
+}
