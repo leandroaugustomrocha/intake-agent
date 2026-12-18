@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<fullName>Json_Schema__c</fullName> 
+<description>JSON schema Claude must follow (structured outputs). Every 
+object needs additionalProperties false.</description> 
+<fieldManageability>DeveloperControlled</fieldManageability> 
+<inlineHelpText>No minimum, maximum or length constraints: the API 
+rejects them.</inlineHelpText> 
+<label>JSON Schema</label> 
+<length>32000</length> 
+<type>LongTextArea</type> 
+<visibleLines>10</visibleLines> 
+</CustomField>

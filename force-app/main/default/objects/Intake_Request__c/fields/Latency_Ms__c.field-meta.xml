@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<fullName>Latency_Ms__c</fullName> 
+<description>Total time spent waiting for Claude, in milliseconds.
+</description> 
+<inlineHelpText>Helps you spot slow models or large files.
+</inlineHelpText> 
+<label>Latency (ms)</label> 
+<precision>18</precision> 
+<required>false</required> 
+<scale>0</scale> 
+<trackHistory>false</trackHistory> 
+<type>Number</type> 
+<unique>false</unique> 
+</CustomField>

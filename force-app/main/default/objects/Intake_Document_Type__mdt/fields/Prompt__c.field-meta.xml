@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"> 
+<fullName>Prompt__c</fullName> 
+<description>System prompt that tells Claude how to read this kind of 
+document.</description> 
+<fieldManageability>DeveloperControlled</fieldManageability> 
+<inlineHelpText>Change Prompt Version whenever you edit this text.
+</inlineHelpText> 
+<label>Prompt</label> 
+<length>32000</length> 
+<type>LongTextArea</type> 
+<visibleLines>10</visibleLines> 
+</CustomField>
