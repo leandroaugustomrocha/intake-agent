@@ -31,6 +31,7 @@ private class PurchaseOrderHandlerTest {
         mocks.startStubbing();
         mocks.when(accountsMock.sObjectType()).thenReturn(Account.SObjectType);
         mocks.when(accountsMock.selectByTaxIds(new Set<String>{ '12345678000190' })).thenReturn(accounts);
+        mocks.when(accountsMock.selectById(new Set<Id>{ accountId })).thenReturn(accounts);
         mocks.when(entriesMock.sObjectType()).thenReturn(PricebookEntry.SObjectType);
         mocks.when(entriesMock.selectActiveByProductCodes(pricebookId, new Set<String>{ 'SKU-M8' }))
             .thenReturn(entries);
@@ -79,7 +80,7 @@ private class PurchaseOrderHandlerTest {
     }
     @IsTest
     static void approve_validDraft_registersOrderItemAndLink() {
-        setUpMocks(new List<Account>(), new List<PricebookEntry>{ boltEntry() });
+        setUpMocks(new List<Account>{ new Account(Id = accountId) }, new List<PricebookEntry>{ boltEntry() });
         fflib_ISObjectUnitOfWork uowMock = (fflib_ISObjectUnitOfWork) mocks.mock(fflib_ISObjectUnitOfWork.class);
         Id requestId = fflib_IDGenerator.generate(Intake_Request__c.SObjectType);
         // Name is an auto number (read only): JSON.deserialize is the way to set it in memory.
@@ -124,6 +125,27 @@ private class PurchaseOrderHandlerTest {
                 (Schema.SObjectField) fflib_Match.eq(Intake_Request__c.Order__c),
                 fflib_Match.anySObject()
             );
+    }
+    @IsTest
+    static void approve_accountNotVisible_throwsFriendlyError() {
+        setUpMocks(new List<Account>(), new List<PricebookEntry>{ boltEntry() });
+        fflib_ISObjectUnitOfWork uowMock = (fflib_ISObjectUnitOfWork) mocks.mock(fflib_ISObjectUnitOfWork.class);
+        String approvedJson =
+            '{"accountId":"' +
+            accountId +
+            '","lines":[{"description":"Bolt","quantity":1,"productId":"' +
+            productId +
+            '"}]}';
+        try {
+            new PurchaseOrderHandler().approve(new Intake_Request__c(), approvedJson, uowMock);
+            Assert.fail('Expected an IntakeException');
+        } catch (IntakeException e) {
+            Assert.areEqual(
+                'The chosen account does not exist or you cannot access it.',
+                e.getMessage(),
+                'Wrong message'
+            );
+        }
     }
     @IsTest
     static void approve_withoutAccount_throwsFriendlyError() {

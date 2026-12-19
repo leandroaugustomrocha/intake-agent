@@ -14,4 +14,7 @@ public inherited sharing class AccountsSelector extends fflib_SObjectSelector im
     public List<Account> selectByTaxIds(Set<String> taxIds) {
         return (List<Account>) Database.query(newQueryFactory().setCondition('Tax_Id__c IN :taxIds').toSOQL());
     }
+    public List<Account> selectById(Set<Id> ids) {
+        return (List<Account>) selectSObjectsById(ids);
+    }
 }
