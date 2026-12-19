@@ -29,6 +29,9 @@ public inherited sharing class PurchaseOrderHandler implements IIntakeDocumentHa
     public SObject approve(Intake_Request__c request, String approvedJson, fflib_ISObjectUnitOfWork uow) {
         PurchaseOrderDto po = PurchaseOrderDto.parse(approvedJson);
         validateForApproval(po);
+        if (AccountsSelector.newInstance().selectById(new Set<Id>{ po.accountId }).isEmpty()) {
+            throw new IntakeException('The chosen account does not exist or you cannot access it.');
+        }
         Id pricebookId = PricebooksSelector.newInstance().selectStandardPricebookId();
         Map<Id, PricebookEntry> entriesByProductId = new Map<Id, PricebookEntry>();
         for (
